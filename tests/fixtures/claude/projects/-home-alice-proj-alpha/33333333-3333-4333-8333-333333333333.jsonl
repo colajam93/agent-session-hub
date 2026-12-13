@@ -1,0 +1,7 @@
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "tool output"}]}, "cwd": "/home/alice/proj/alpha-old"}
+{"type": "user", "message": {"role": "user", "content": "<command-name>foo</command-name>　実際の 指示をををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををををを"}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "応答1"}]}}
+{"type": "user", "message": {"role": "user", "content": "追加の質問1"}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "応答2"}]}}
+{"type": "user", "message": {"role": "user", "content": "追加の質問2"}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "応答3"}]}}

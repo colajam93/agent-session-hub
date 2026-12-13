@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": "gamma 質問"}, "cwd": "/home/alice/proj/gamma", "gitBranch": "main"}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "gamma 応答"}], "model": "claude-opus-4-8", "usage": {"input_tokens": 30, "output_tokens": 15}}}

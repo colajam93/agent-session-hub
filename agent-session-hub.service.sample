@@ -1,0 +1,14 @@
+[Unit]
+Description=Agent Session Hub
+Documentation=https://github.com/colajam93/agent-session-hub
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-%h/.config/agent-session-hub/environment
+ExecStart=%h/.local/bin/agent-session-hub --no-open --port 8765
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

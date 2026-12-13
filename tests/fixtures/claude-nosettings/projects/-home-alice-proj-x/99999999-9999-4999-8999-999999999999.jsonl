@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": "nosettings 質問"}, "cwd": "/home/alice/proj/x"}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "nosettings 応答"}], "model": "claude-opus-4-8", "usage": {"input_tokens": 10, "output_tokens": 5}}}

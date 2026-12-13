@@ -1,0 +1,24 @@
+[tools]
+node = "24"
+rust = "latest"
+pnpm = "latest"
+
+[tasks.build]
+description = "Build the frontend and the self-contained binary"
+run = [
+  "pnpm -C frontend install --frozen-lockfile",
+  "pnpm -C frontend build",
+  "cargo build --release --manifest-path backend/Cargo.toml",
+]
+
+[tasks.install]
+description = "Install the binary to ~/.local/bin"
+depends = ["build"]
+run = "install -D -m 755 backend/target/release/agent-session-hub ~/.local/bin/agent-session-hub"
+
+[tasks.test]
+description = "Run frontend and backend tests"
+run = [
+  "pnpm -C frontend test",
+  "cargo test --manifest-path backend/Cargo.toml",
+]

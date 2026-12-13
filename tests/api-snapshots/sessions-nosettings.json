@@ -1,0 +1,36 @@
+{
+  "can_terminal": false,
+  "cleanup_days": 30,
+  "generated": "1970-01-01 00:00:00",
+  "projects": [
+    {
+      "count": 1,
+      "last": "2025-03-15 09:53",
+      "last_ts": 1742000000.0,
+      "path": "/home/alice/proj/x",
+      "search": "/home/alice/proj/x nosettings 質問",
+      "sessions": [
+        {
+          "branch": "",
+          "expire_days": -48,
+          "expires": "2025-04-14 09:53",
+          "id": "99999999-9999-4999-8999-999999999999",
+          "messages": 2,
+          "model": "opus-4-8",
+          "resume": "cd /home/alice/proj/x && claude --resume 99999999-9999-4999-8999-999999999999",
+          "search": "nosettings 質問 nosettings 質問 99999999-9999-4999-8999-999999999999",
+          "size": "302B",
+          "time": "2025-03-15 09:53",
+          "title": "nosettings 質問",
+          "tokens": {
+            "cache_creation": 0,
+            "cache_read": 0,
+            "input": 10,
+            "output": 5
+          }
+        }
+      ]
+    }
+  ],
+  "total": 1
+}

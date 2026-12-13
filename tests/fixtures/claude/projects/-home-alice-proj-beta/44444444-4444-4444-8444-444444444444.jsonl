@@ -1,0 +1,3 @@
+{"type": "ai-title", "aiTitle": "ベータのAI名"}
+{"type": "user", "message": {"role": "user", "content": "beta の質問"}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "beta 応答"}], "model": "claude-sonnet-4-5", "usage": {"input_tokens": 20, "output_tokens": 10}}}

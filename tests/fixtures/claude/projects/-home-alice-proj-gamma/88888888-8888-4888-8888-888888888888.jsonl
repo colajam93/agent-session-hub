@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": "期限切れセッション"}, "cwd": "/home/alice/proj/gamma"}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "応答"}]}}

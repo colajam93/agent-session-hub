@@ -1,0 +1,14 @@
+{
+  "count": 2,
+  "first": [
+    {
+      "role": "user",
+      "text": "gamma 質問"
+    },
+    {
+      "role": "assistant",
+      "text": "gamma 応答"
+    }
+  ],
+  "last": []
+}

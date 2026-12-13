@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "tool output"}]}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "応答のみ"}]}}

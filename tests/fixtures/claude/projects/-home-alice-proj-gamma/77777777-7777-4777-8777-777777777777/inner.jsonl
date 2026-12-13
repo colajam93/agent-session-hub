@@ -1,0 +1,2 @@
+{"type": "user", "message": {"role": "user", "content": "SIDECHAIN-SHOULD-NOT-APPEAR"}}
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "sidechain reply"}]}}
