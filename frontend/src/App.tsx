@@ -23,7 +23,7 @@ import {
   toggleLater,
 } from "./marks";
 import { sessionKey, resumeRequest } from "./agents";
-import { CodexUsagePanel } from "./CodexUsagePanel";
+import { UsagePanel } from "./UsagePanel";
 import { LaunchPanel } from "./LaunchPanel";
 import { SessionRow } from "./SessionRow";
 import type { Agent, Host, Session, AwsProfilesOut, LaunchMode, Payload, ReposOut } from "./types";
@@ -61,7 +61,7 @@ export default function App() {
     try {
       const r = await fetch("/api/sessions", { cache: "no-store" });
       const d: Payload = await r.json();
-      const sig = JSON.stringify([d.projects, d.agent, d.can_terminal, d.codex_usage]);
+      const sig = JSON.stringify([d.projects, d.agent, d.can_terminal, d.claude_usage, d.codex_usage]);
       if (sig !== lastSig.current) {
         lastSig.current = sig;
         setData(d);
@@ -236,7 +236,8 @@ export default function App() {
           </label>
         )}
       </header>
-      {data?.codex_usage && <CodexUsagePanel usage={data.codex_usage} now={now} />}
+      {data?.claude_usage && <UsagePanel name="Claude" usage={data.claude_usage} now={now} />}
+      {data?.codex_usage && <UsagePanel name="Codex" usage={data.codex_usage} now={now} />}
       <div className="cols">
         {showLauncher && (
           <LaunchPanel

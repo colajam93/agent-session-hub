@@ -12,6 +12,7 @@ It ships as a single binary: a Rust (axum) server with the React frontend embedd
 - Archive and "later" marks, stored separately from the agents' own data
 - Preview of the first and last messages of a session
 - Remaining Codex usage, read from the local logs
+- Remaining Claude usage, after [a one-time setup](#claude-usage)
 - Start `claude`, `codex`, or a shell in any [ghq](https://github.com/x-motemen/ghq) repository
 - Optionally wrap a launch in `aws-vault exec`; profiles that look like production are hidden
 
@@ -66,7 +67,7 @@ To block requests from other websites, the server only accepts `localhost`, an I
 | `CCS_TERMINAL` | Same as `--terminal` | `auto` |
 | `CCS_WT_PROFILE` | Same as `--wt-profile` | Windows Terminal default |
 | `CCS_CAN_TERMINAL` | Set to `0` to disable launching terminals | auto-detected |
-| `CCS_STATE` | File that stores archive and "later" marks | `~/.cache/agent-session-hub/state.json` |
+| `CCS_STATE` | File that stores archive and "later" marks. Claude usage is stored in `claude-usage` next to it | `~/.cache/agent-session-hub/state.json` |
 | `CCS_AWS_CONFIG` | AWS config file to read profiles from | `$AWS_CONFIG_FILE`, then `~/.aws/config` |
 | `CCS_WIN_CLAUDE` | Set to `0` to hide the sessions and repositories of Windows | shown |
 | `CCS_WIN_CLAUDE_HOME` | Claude Code data directory on Windows, as a WSL path | first `/mnt/c/Users/*/.claude` with a `projects` directory |
@@ -74,6 +75,28 @@ To block requests from other websites, the server only accepts `localhost`, an I
 | `CCS_WIN_GHQ` | ghq on Windows, as a WSL path | found with `where ghq` |
 
 Agents are started through `$SHELL -ic`, so `claude` and `codex` must be on the `PATH` of your interactive shell.
+
+## Claude usage
+
+Claude Code does not log its usage limits. It only passes them to its [status line](https://code.claude.com/docs/en/statusline) command, so set this binary as that command in `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.local/bin/agent-session-hub claude-statusline"
+  }
+}
+```
+
+It saves the 5-hour and weekly limits for the viewer and shows what remains in the status line. To keep a status line you already have, pass its input on from your script:
+
+```bash
+input=$(cat)
+printf '%s' "$input" | ~/.local/bin/agent-session-hub claude-statusline > /dev/null 2>&1
+```
+
+The limits appear after the first response in a session, and only for claude.ai subscriptions. They are updated only while Claude Code is in use. If you set `CCS_STATE` for the server, set it for this command too.
 
 ## Run as a systemd user service
 

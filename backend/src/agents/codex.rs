@@ -1,6 +1,6 @@
 use super::{Agent, ResumeTarget};
 use crate::{
-    agents::{Preview, Tokens, Turn},
+    agents::{Preview, RateLimits, RateWindow, Tokens, Turn},
     cache::{resolve_all, ParseCache},
     config::Config,
     payload::{fmt_size, fmt_time, Project, SessionOut},
@@ -40,20 +40,6 @@ pub struct Parsed {
     size: u64,
     tokens: Option<Tokens>,
     pub preview: Preview,
-}
-
-#[derive(Clone, serde::Serialize)]
-pub struct RateLimits {
-    pub recorded_at: i64,
-    pub primary: Option<RateWindow>,
-    pub secondary: Option<RateWindow>,
-}
-
-#[derive(Clone, serde::Serialize, serde::Deserialize)]
-pub struct RateWindow {
-    pub used_percent: f64,
-    pub window_minutes: u64,
-    pub resets_at: i64,
 }
 
 fn rate_window(v: &Value) -> Option<RateWindow> {

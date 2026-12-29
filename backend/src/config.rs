@@ -111,7 +111,26 @@ fn home() -> PathBuf {
     PathBuf::from(env::var("HOME").unwrap_or_else(|_| ".".into()))
 }
 
+pub fn state_path() -> PathBuf {
+    env_path(
+        "CCS_STATE",
+        home()
+            .join(".cache")
+            .join("agent-session-hub")
+            .join("state.json"),
+    )
+}
+
+/// Next to the state file, so that `CCS_STATE` moves both.
+pub fn claude_usage_dir(state_path: &std::path::Path) -> PathBuf {
+    state_path.with_file_name("claude-usage")
+}
+
 impl Config {
+    pub fn claude_usage_dir(&self) -> PathBuf {
+        claude_usage_dir(&self.state_path)
+    }
+
     pub fn from_env() -> Self {
         let claude_dir = env_path("CCS_HOME", home().join(".claude"));
         let wt_exe = crate::terminals::windows::find_wt();
@@ -142,13 +161,7 @@ impl Config {
             projects_dir: claude_dir.join("projects"),
             sessions_dir: claude_dir.join("sessions"),
             settings_path: claude_dir.join("settings.json"),
-            state_path: env_path(
-                "CCS_STATE",
-                home()
-                    .join(".cache")
-                    .join("agent-session-hub")
-                    .join("state.json"),
-            ),
+            state_path: state_path(),
             now: env::var("CCS_NOW").ok().and_then(|v| v.parse().ok()),
             can_terminal: false,
             tz: env::var("TZ").ok().and_then(|v| v.parse().ok()),

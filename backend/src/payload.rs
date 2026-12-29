@@ -4,7 +4,7 @@ use chrono::TimeZone;
 use serde::Serialize;
 
 use crate::agents::claude::live::LiveProbe;
-use crate::agents::{codex, Agent, Host, SessionStatus, Tokens};
+use crate::agents::{codex, Agent, Host, RateLimits, SessionStatus, Tokens};
 use crate::cache::ParseCache;
 use crate::config::Config;
 
@@ -13,7 +13,9 @@ pub struct Payload {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub agent: Option<Agent>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub codex_usage: Option<codex::RateLimits>,
+    pub claude_usage: Option<RateLimits>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub codex_usage: Option<RateLimits>,
     pub generated: String,
     pub total: u64,
     pub cleanup_days: i64,
@@ -137,6 +139,7 @@ pub fn build_payload(
     let mut out = if cfg.agent == Some(Agent::Codex) {
         Payload {
             agent: cfg.agent,
+            claude_usage: None,
             codex_usage: None,
             generated: fmt_ts(cfg.now_ts(), &cfg.tz, "%Y-%m-%d %H:%M:%S"),
             total: 0,

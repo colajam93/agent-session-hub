@@ -85,6 +85,13 @@ fn open_browser(url: &str) {
 
 #[tokio::main]
 async fn main() {
+    if std::env::args().nth(1).as_deref() == Some("claude-statusline") {
+        let dir = config::claude_usage_dir(&config::state_path());
+        if let Err(e) = agent_session_hub::agents::claude::usage::run_statusline(&dir) {
+            die(&format!("利用量の記録に失敗: {e}"));
+        }
+        return;
+    }
     let args = parse_args();
     #[cfg(unix)]
     let interrupt = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt());

@@ -51,14 +51,15 @@ export interface RateWindow {
   resets_at: number;
 }
 
-export interface CodexUsage {
+export interface Usage {
   recorded_at: number;
   primary: RateWindow | null;
   secondary: RateWindow | null;
 }
 
 export interface Payload {
-  codex_usage?: CodexUsage;
+  claude_usage?: Usage;
+  codex_usage?: Usage;
   agent?: Agent;
   generated: string;
   total: number;

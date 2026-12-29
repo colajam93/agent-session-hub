@@ -1,6 +1,7 @@
 pub mod live;
 pub mod parse;
 pub mod preview;
+pub mod usage;
 use crate::agents::claude::live::{load_custom_names, LiveProbe};
 use crate::agents::claude::parse::{is_headless, parse_session, ParsedSession};
 use crate::cache::{resolve_all, ParseCache};
@@ -232,6 +233,7 @@ pub fn build_payload(
 
     projects.sort_by(|a, b| b.last_ts.partial_cmp(&a.last_ts).unwrap());
     Payload {
+        claude_usage: usage::latest(&cfg.claude_usage_dir()),
         codex_usage: None,
         agent: cfg.agent,
         generated: fmt_ts(now, &cfg.tz, "%Y-%m-%d %H:%M:%S"),

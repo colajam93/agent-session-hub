@@ -22,11 +22,20 @@ h1 { font-size: 21px; font-weight: 700; margin: 0 0 6px; display: flex; align-it
         padding: 2px 8px; border-radius: 999px; }
 #live.off { color: #636c76; background: #eaeef2; }
 .stats { color: #636c76; font-size: 13px; }
-.codex-usage { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+.usage { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
   padding: 10px 24px; background: #fff; border-bottom: 1px solid #d0d7de; font-size: 13px; }
 .usage-window { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .usage-window meter { width: 70px; }
-.codex-usage small { color: #636c76; }
+/* Fixed widths line the columns up across agents. */
+.usage { font-variant-numeric: tabular-nums; }
+.usage-name { min-width: 4em; }
+.usage-window { --reset: 12em; }
+.usage-window.long { --reset: 14.5em; }
+.usage-window strong { min-width: 4em; }
+.usage-left { min-width: 5.5em; }
+.usage-reset { min-width: var(--reset); }
+.usage-expired { min-width: calc(5.5em + 70px + 16px + var(--reset)); }
+.usage small { color: #636c76; }
 .controls { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
 .controls button { font-size: 14px; padding: 8px 16px; border: 1px solid #d0d7de;
                 background: #fff; color: #1f2328; border-radius: 8px; cursor: pointer; }

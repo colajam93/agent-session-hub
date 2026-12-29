@@ -95,6 +95,20 @@ impl Agent {
     }
 }
 
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+pub struct RateLimits {
+    pub recorded_at: i64,
+    pub primary: Option<RateWindow>,
+    pub secondary: Option<RateWindow>,
+}
+
+#[derive(Clone, serde::Serialize, serde::Deserialize, PartialEq)]
+pub struct RateWindow {
+    pub used_percent: f64,
+    pub window_minutes: u64,
+    pub resets_at: i64,
+}
+
 #[derive(Clone, Debug, Default, Serialize, PartialEq)]
 pub struct Tokens {
     pub input: i64,

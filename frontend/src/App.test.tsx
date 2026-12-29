@@ -115,6 +115,20 @@ it("updates Codex quota without session changes and waits for a new record after
   expect(screen.queryByRole("region", { name: "Codex の利用量" })).toBeNull();
 });
 
+it("shows Claude and Codex quotas separately", async () => {
+  const p = payload();
+  const window = (used_percent: number, window_minutes: number) =>
+    ({ used_percent, window_minutes, resets_at: Date.now() / 1000 + 3600 });
+  p.claude_usage = { recorded_at: Date.now(), primary: window(25, 300), secondary: window(40, 10080) };
+  p.codex_usage = { recorded_at: Date.now(), primary: window(10, 300), secondary: null };
+  vi.stubGlobal("fetch", mockFetch(p));
+  await renderApp();
+  const claude = screen.getByRole("region", { name: "Claude の利用量" });
+  expect(claude.textContent).toContain("残り 75%");
+  expect(claude.textContent).toContain("週間枠残り 60%");
+  expect(screen.getByRole("region", { name: "Codex の利用量" }).textContent).toContain("残り 90%");
+});
+
 function titles(): string[] {
   return [...document.querySelectorAll(".s-title")].map((el) =>
     [...el.childNodes]
